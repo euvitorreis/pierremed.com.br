@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pierre Med — Diagnóstico Inteligente e Integrado</title>
+  <meta name="description" content="Pierre Med: IA Clínica para medicina nuclear. Pré-laudos automáticos em 90–120 segundos." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'><rect width='38' height='38' rx='10' fill='%230EA5E9'/><ellipse cx='19' cy='19' rx='14' ry='6' stroke='white' stroke-width='1.8' fill='none'/><ellipse cx='19' cy='19' rx='14' ry='6' stroke='white' stroke-width='1.8' fill='none' transform='rotate(60 19 19)'/><circle cx='19' cy='19' r='3' fill='white'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- WELCOME MODAL -->
+<div id="welcomeModal" class="wm-backdrop" role="dialog" aria-modal="true" aria-labelledby="wm-title">
+  <div class="wm-card">
+    <!-- Logo -->
+    <div class="wm-logo">
+      <img src="pierre-med-logo.jpg" alt="Pierre Med" onerror="this.style.display='none'">
+      <span class="wm-logo-text">Pierre Med</span>
+    </div>
+
+    <!-- Title -->
+    <h2 class="wm-title" id="wm-title">Escolha seu idioma</h2>
+    <p class="wm-subtitle">Choose your language · Elige tu idioma · Choisissez votre langue</p>
+
+    <!-- Language Grid -->
+    <div class="wm-langs">
+      <button class="wm-lang-btn" data-lang="pt">
+        <img class="wm-flag-img" src="flags/br.svg" alt="Brasil">
+        <span class="wm-lang-name">Português</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="en">
+        <img class="wm-flag-img" src="flags/gb.svg" alt="English">
+        <span class="wm-lang-name">English</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="es">
+        <img class="wm-flag-img" src="flags/es.svg" alt="España">
+        <span class="wm-lang-name">Español</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="fr">
+        <img class="wm-flag-img" src="flags/fr.svg" alt="France">
+        <span class="wm-lang-name">Français</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="ja">
+        <img class="wm-flag-img" src="flags/jp.svg" alt="日本">
+        <span class="wm-lang-name">日本語</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="zh">
+        <img class="wm-flag-img" src="flags/cn.svg" alt="中国">
+        <span class="wm-lang-name">中文</span>
+      </button>
+      <button class="wm-lang-btn" data-lang="de">
+        <img class="wm-flag-img" src="flags/de.svg" alt="Deutschland">
+        <span class="wm-lang-name">Deutsch</span>
+      </button>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="wm-theme-section">
+      <span class="wm-theme-label" id="wm-theme-label">Tema</span>
+      <div class="wm-theme-toggle">
+        <button class="wm-theme-btn wm-theme-btn--dark active" id="wmDarkBtn" aria-label="Tema escuro">
+          <span>☽</span> Escuro
+        </button>
+        <button class="wm-theme-btn wm-theme-btn--light" id="wmLightBtn" aria-label="Tema claro">
+          <span>☀</span> Claro
+        </button>
+      </div>
+    </div>
+
+    <!-- Enter Button -->
+    <button class="wm-enter-btn" id="wmEnterBtn">
+      <span id="wmEnterLabel">Entrar</span> →
+    </button>
+  </div>
+</div>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html#" class="nav__brand">
+      <img src="pierre-med-logo.jpg" alt="Pierre Med" class="nav__logo" />
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="index.html#solucao" class="nav__link" data-i18n="nav_solucao" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Solução</a>
+      <a href="index.html#exames" class="nav__link" data-i18n="nav_exames" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Exames</a>
+      <a href="index.html#workflow" class="nav__link" data-i18n="nav_workflow" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Como Funciona</a>
+      <a href="index.html#modulos" class="nav__link" data-i18n="nav_modulos" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Módulos</a>
+      <a href="index.html#synvi" class="nav__link" data-i18n="nav_synvi" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">SYNVI</a>
+      <a href="index.html#depoimentos" class="nav__link" data-i18n="nav_depoimentos" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Depoimentos</a>
+      <a href="index.html#pierre" class="nav__link nav__link--story" data-i18n="nav_pierre" onclick="document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open')">Por que Pierre Med?</a>
+
+      <!-- Bandeiras no menu mobile -->
+      <div class="mobile-lang-block">
+        <div class="mobile-lang-label" data-i18n="nav_lang_label">Idioma</div>
+        <div class="mobile-lang-flags">
+          <button class="lang-btn lang-btn--active" data-lang="pt" title="Português"><img class="lang-flag" src="flags/br.svg" alt="PT"></button>
+          <button class="lang-btn" data-lang="en" title="English"><img class="lang-flag" src="flags/gb.svg" alt="EN"></button>
+          <button class="lang-btn" data-lang="es" title="Español"><img class="lang-flag" src="flags/es.svg" alt="ES"></button>
+          <button class="lang-btn" data-lang="fr" title="Français"><img class="lang-flag" src="flags/fr.svg" alt="FR"></button>
+          <button class="lang-btn" data-lang="ja" title="日本語"><img class="lang-flag" src="flags/jp.svg" alt="JP"></button>
+          <button class="lang-btn" data-lang="zh" title="中文"><img class="lang-flag" src="flags/cn.svg" alt="ZH"></button>
+          <button class="lang-btn" data-lang="de" title="Deutsch"><img class="lang-flag" src="flags/de.svg" alt="DE"></button>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <span class="theme-toggle__icon theme-toggle__sun">☀</span>
+        <span class="theme-toggle__icon theme-toggle__moon">☽</span>
+      </button>
+      <a href="index.html#demo" class="btn btn-primary nav__cta" data-i18n="nav_cta">Solicitar Demo</a>
+      <div class="lang-switcher" id="langSwitcher">
+        <div class="lang-row">
+          <button class="lang-btn lang-btn--active" data-lang="pt" title="Português"><img class="lang-flag" src="flags/br.svg" alt="🇧🇷"></button>
+          <button class="lang-btn" data-lang="en" title="English"><img class="lang-flag" src="flags/gb.svg" alt="🇬🇧"></button>
+          <button class="lang-btn" data-lang="es" title="Español"><img class="lang-flag" src="flags/es.svg" alt="🇪🇸"></button>
+          <button class="lang-btn" data-lang="fr" title="Français"><img class="lang-flag" src="flags/fr.svg" alt="🇫🇷"></button>
+        </div>
+        <div class="lang-row">
+          <button class="lang-btn" data-lang="ja" title="日本語"><img class="lang-flag" src="flags/jp.svg" alt="🇯🇵"></button>
+          <button class="lang-btn" data-lang="zh" title="中文"><img class="lang-flag" src="flags/cn.svg" alt="🇨🇳"></button>
+          <button class="lang-btn" data-lang="de" title="Deutsch"><img class="lang-flag" src="flags/de.svg" alt="🇩🇪"></button>
+        </div>
+      </div>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero__content" id="heroContent">
+    <div class="hero__logo-wrap" id="heroLogoWrap">
+      <img src="pierre-med-logo.jpg" alt="Pierre Med" class="hero__logo" id="heroLogoImg" />
+    </div>
+    <div class="hero__badge">
+      <span class="dot-pulse"></span>
+      <span data-i18n="hero_badge">Diagnóstico Inteligente · IA Clínica · PACS</span>
+    </div>
+    <h1 class="hero__title">
+      <span class="grad-text" data-i18n="hero_h1a">Diagnóstico</span><br/>
+      <span class="grad-text-2" data-i18n="hero_h1b">Inteligente</span> <span data-i18n="hero_h1c">e Integrado</span>
+    </h1>
+    <p class="hero__desc" data-i18n="hero_p">Pierre Med une PACS avançado, IA clínica que gera pré-laudos em 90–120 segundos, cálculo automático de SUV, fusão PET/CT, gestão de radiofármacos e prontuário eletrônico — tudo em uma única plataforma para transformar o diagnóstico por imagem.</p>
+    <div class="hero__actions">
+      <a href="index.html#demo" class="btn btn-primary btn-lg" data-i18n="hero_cta_demo">Solicitar Demonstração</a>
+      <a href="index.html#workflow" class="btn btn-outline btn-lg" data-i18n="hero_cta_workflow">Ver IA em ação</a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat">
+        <div class="stat__num" data-count="70">0<span>%</span></div>
+        <div class="stat__lbl" data-i18n="stat_lbl1">menos tempo de laudo</div>
+      </div>
+      <div class="stat__div"></div>
+      <div class="stat">
+        <div class="stat__num">90–120<span>s</span></div>
+        <div class="stat__lbl" data-i18n="stat_lbl2">pré-laudo automático</div>
+      </div>
+      <div class="stat__div"></div>
+      <div class="stat">
+        <div class="stat__num" data-count="94">0<span>%</span></div>
+        <div class="stat__lbl" data-i18n="stat_lbl3">precisão diagnóstica</div>
+      </div>
+      <div class="stat__div"></div>
+      <div class="stat">
+        <div class="stat__num">3<span>×</span></div>
+        <div class="stat__lbl" data-i18n="stat_lbl4">mais laudos por dia</div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint" id="heroScrollHint"><div class="scroll-arrow"></div></div>
+  </div>
+</section>
+
+<!-- PROBLEMA → SOLUÇÃO -->
+<section class="problem section" id="solucao">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="prob_tag">O Problema</div>
+      <h2 data-i18n="prob_h2">A medicina nuclear enfrenta uma crise de laudos</h2>
+      <p data-i18n="prob_p">Médicos nuclearistas passam horas em tarefas manuais que a IA pode resolver em segundos.</p>
+    </div>
+    <div class="vs-grid" data-reveal>
+      <div class="vs-card vs-card--bad">
+        <div class="vs-card__head">
+          <span class="vs-icon vs-icon--red">✗</span>
+          <h3 data-i18n="prob_without">Sem Pierre Med</h3>
+        </div>
+        <ul>
+          <li data-i18n="prob_without_item1">45–60 min por laudo de PET/CT</li>
+          <li data-i18n="prob_without_item2">Fila de 20, 30, 50 exames acumulados</li>
+          <li data-i18n="prob_without_item3">Cálculo manual de SUV, RECIST, PERCIST</li>
+          <li data-i18n="prob_without_item4">Anotações manuais, risco de erro humano</li>
+          <li data-i18n="prob_without_item5">Sistemas desintegrados, retrabalho constante</li>
+          <li data-i18n="prob_without_item6">Pacientes esperando dias pelo resultado</li>
+        </ul>
+      </div>
+      <div class="vs-arrow">→</div>
+      <div class="vs-card vs-card--good">
+        <div class="vs-card__head">
+          <span class="vs-icon vs-icon--green">✓</span>
+          <h3 data-i18n="prob_with">Com Pierre Med</h3>
+        </div>
+        <ul>
+          <li data-i18n="prob_with_item1">Pré-laudo pronto em 90–120 segundos</li>
+          <li data-i18n="prob_with_item2">Fila zerada com priorização automática</li>
+          <li data-i18n="prob_with_item3">SUV, fusão PET/CT, RECIST e PERCIST pela IA</li>
+          <li data-i18n="prob_with_item4">Achados anotados e classificados automaticamente</li>
+          <li data-i18n="prob_with_item5">PACS + HIS + IA em uma única tela</li>
+          <li data-i18n="prob_with_item6">Resultado em minutos via QR Code</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUES -->
+<section class="highlights section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="hl_tag">Diferenciais Técnicos</div>
+      <h2 data-i18n="hl_h2">Onde o Pierre Med se destaca</h2>
+      <p data-i18n="hl_p">Funcionalidades únicas focadas nas maiores necessidades do mercado de medicina nuclear no Brasil.</p>
+    </div>
+    <div class="hl-grid" data-reveal>
+      <div class="hl-card hl-card--featured">
+        <div class="hl-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2" stroke-opacity=".4"/><circle cx="16" cy="16" r="5" fill="currentColor"/><path d="M16 4V2M16 30v-2M4 16H2M30 16h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3 data-i18n="hl_suv_title">Cálculo de SUV Automático</h3>
+        <p data-i18n="hl_suv_p">SUV max, mean e peak calculados automaticamente para cada VOI identificada. Delta SUV entre exames comparativos. Sem cálculo manual.</p>
+        <div class="hl-metrics"><span data-i18n="hl_suv_chip1">SUV max</span><span data-i18n="hl_suv_chip2">SUV mean</span><span data-i18n="hl_suv_chip3">SUV peak</span><span data-i18n="hl_suv_chip4">Delta SUV</span></div>
+      </div>
+      <div class="hl-card hl-card--featured">
+        <div class="hl-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10" height="24" rx="2" stroke="currentColor" stroke-width="2"/><rect x="18" y="4" width="10" height="24" rx="2" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><path d="M14 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3 data-i18n="hl_fusion_title">Fusão PET/CT Inteligente</h3>
+        <p data-i18n="hl_fusion_p">Fusão automática PET/CT com corregistro multi-modal. Visualização MIP em 3D, cortes axial/sagital/coronal e sobreposição de atividade metabólica.</p>
+        <div class="hl-metrics"><span data-i18n="hl_fusion_chip1">Fusão auto</span><span data-i18n="hl_fusion_chip2">MIP 3D</span><span data-i18n="hl_fusion_chip3">Corregistro</span><span data-i18n="hl_fusion_chip4">Multi-planar</span></div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L4 8v9c0 7 5.4 13.5 12 15 6.6-1.5 12-8 12-15V8L16 2z" stroke="currentColor" stroke-width="2"/><path d="M11 16l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3 data-i18n="hl_radio_title">Gestão de Radiofármacos</h3>
+        <p data-i18n="hl_radio_p">Controle completo de atividade, dose, validade e descarte. Geração automática de XML para a CNEN e checklist de segurança radiológica.</p>
+        <div class="hl-metrics"><span data-i18n="hl_radio_chip1">Hot Lab</span><span data-i18n="hl_radio_chip2">CNEN auto</span><span data-i18n="hl_radio_chip3">Dose segura</span></div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 24L9 14 13 18 18 8 23 14 28 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 data-i18n="hl_resp_title">RECIST · PERCIST · Deauville</h3>
+        <p data-i18n="hl_resp_p">Classificação automática de resposta terapêutica. Comparativo Delta SUV/Volume entre exames sequenciais. Estadiamento automatizado.</p>
+        <div class="hl-metrics"><span data-i18n="hl_resp_chip1">RECIST 1.1</span><span data-i18n="hl_resp_chip2">PERCIST</span><span data-i18n="hl_resp_chip3">Deauville</span><span data-i18n="hl_resp_chip4">Delta</span></div>
+      </div>
+
+      <!-- Card 5: Multi-idioma — ocupa linha inteira -->
+      <div class="hl-card hl-card--i18n">
+        <div class="hl-card-i18n__left">
+          <div class="hl-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" stroke-opacity=".4"/><ellipse cx="16" cy="16" rx="6" ry="13" stroke="currentColor" stroke-width="2"/><path d="M4 11h24M4 21h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="hl_i18n_title">Plataforma Multi-idioma</h3>
+          <p data-i18n="hl_i18n_p">Interface disponível em 4 idiomas na versão atual. Novas línguas em desenvolvimento para expandir o alcance global da plataforma.</p>
+        </div>
+        <div class="hl-card-i18n__right">
+          <div class="hl-multilang__group">
+            <span class="hl-multilang__label" data-i18n="hl_i18n_active">Disponível agora</span>
+            <div class="hl-multilang__flags">
+              <div class="hl-multilang__flag-item">
+                <img src="flags/br.svg" alt="Português" title="Português">
+                <span>PT</span>
+              </div>
+              <div class="hl-multilang__flag-item">
+                <img src="flags/gb.svg" alt="English" title="English">
+                <span>EN</span>
+              </div>
+              <div class="hl-multilang__flag-item">
+                <img src="flags/es.svg" alt="Español" title="Español">
+                <span>ES</span>
+              </div>
+              <div class="hl-multilang__flag-item">
+                <img src="flags/fr.svg" alt="Français" title="Français">
+                <span>FR</span>
+              </div>
+            </div>
+          </div>
+          <div class="hl-multilang__divider-v"></div>
+          <div class="hl-multilang__group hl-multilang__group--soon">
+            <span class="hl-multilang__label hl-multilang__label--soon" data-i18n="hl_i18n_soon">Em breve</span>
+            <div class="hl-multilang__flags">
+              <div class="hl-multilang__flag-item hl-multilang__flag-item--soon">
+                <img src="flags/it.svg" alt="Italiano" title="Italiano">
+                <span>IT</span>
+              </div>
+              <div class="hl-multilang__flag-item hl-multilang__flag-item--soon">
+                <img src="flags/de.svg" alt="Deutsch" title="Deutsch">
+                <span>DE</span>
+              </div>
+              <div class="hl-multilang__flag-item hl-multilang__flag-item--soon">
+                <img src="flags/ae.svg" alt="العربية" title="العربية">
+                <span>AR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="exames section" id="exames">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="ex_tag">Modalidades Suportadas</div>
+      <h2 data-i18n="ex_h2">IA Clínica para todos os exames de imagem</h2>
+      <div class="section-disclaimer" data-reveal>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3M7 9.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="ex_legal">Imagens abaixo são exemplos ilustrativos de domínio público científico. Nenhuma corresponde a dados reais de pacientes.</span>
+      </div>
+    </div>
+
+    <div class="exam-tabs" data-reveal>
+      <button class="etab etab--active" data-exam="petct" data-i18n="tab_petct">PET/CT Oncológico</button>
+      <button class="etab" data-exam="ossea" data-i18n="tab_ossea">Cintilografia Óssea</button>
+      <button class="etab" data-exam="cardiac" data-i18n="tab_cardiac">SPECT Cardíaco</button>
+      <button class="etab" data-exam="tireoid" data-i18n="tab_tireoid">Tireoide · I-131</button>
+    </div>
+
+    <div class="exam-panel" data-reveal>
+      <div class="exam-img-col">
+        <div class="exam-img-frame">
+          <div class="exam-img-disclaimer" data-i18n="ex_badge_illustrative">⚠ Imagem Ilustrativa — Domínio público científico</div>
+          <img id="examImg" src="https://sspark.genspark.ai/cfimages?u1=oFrgg7EClQLrEAue40RFN%2B0koF39Zk6cFkfXn99OdyM00jDQJvUKe6uaHvoYg5Zm3y9BnY9%2FnkRy%2FB3BUBdUB%2Fj9UIQsQDs621OjEfL47jBe1UTPi3ChJ1HpXvEUKZgv9wcKp2qsfAfGCekpb2a7TwNy9vM9uLZrUHnfGrNdeZtWxm1dI0PPw6g7BCmSbbZ%2BVD08%2BXAWsYJBNHq4pfmkT7uIaor%2F%2BK6s4yec65HphGDI84N2qLRdy1nqlf6KrCjhMhBB4eMx&u2=iZW2c4NoCulEvU9x&width=2560" alt="PET/CT" />
+          <div class="exam-modality-badge" id="examModalityBadge">PET/CT · FDG Oncológico</div>
+        </div>
+        <div class="suv-scale">
+          <span class="suv-scale__label">SUV 0</span>
+          <div class="suv-scale__bar"></div>
+          <span class="suv-scale__label">SUV 15+</span>
+          <div class="suv-scale__ticks">
+            <span data-i18n="ex_petct_level_low">Baixo</span>
+            <span data-i18n="ex_petct_level_moderate">Moderado</span>
+            <span data-i18n="ex_petct_level_high">Alto</span>
+            <span data-i18n="ex_petct_level_critical">Crítico</span>
+          </div>
+        </div>
+      </div>
+      <div class="exam-report-col">
+        <div class="report-card">
+          <div class="report-card__head">
+            <div class="report-card__title">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="3" stroke="#0EA5E9" stroke-width="1.5"/><path d="M5 5h6M5 8h6M5 11h4" stroke="#0EA5E9" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span data-i18n="rpt_title">Pré-Laudo — Pierre Med IA</span>
+            </div>
+            <span class="report-card__badge"><span class="dot-pulse dot-green"></span> <span data-i18n="rpt_generated">Gerado</span></span>
+          </div>
+          <div class="report-card__disclaimer" data-i18n="ex_petct_data_illustrative">⚠ Dados exclusivamente ilustrativos</div>
+          <div class="report-meta">
+            <div class="rm"><span data-i18n="rpt_patient">Paciente</span><strong data-i18n="rpt_patient_val">Exemplo Demo</strong></div>
+            <div class="rm"><span data-i18n="rpt_exam">Exame</span><strong id="reportExamType">PET/CT FDG</strong></div>
+            <div class="rm"><span data-i18n="rpt_date">Data</span><strong data-i18n="rpt_date_val">--/--/-- (ilustrativo)</strong></div>
+            <div class="rm"><span data-i18n="rpt_gen_in">Gerado em</span><strong>87s</strong></div>
+          </div>
+          <div class="report-findings" id="reportFindings">
+            <div class="finding finding--high">
+              <div class="finding__sev sev--high" data-i18n="ex_petct_finding_high">Alto</div>
+              <div class="finding__body">
+                <div class="finding__name" data-i18n="ex_petct_finding_nodule">Nódulo — Lobo superior direito</div>
+                <div class="finding__vals"><span>SUV max <strong>12,4</strong></span><span>SUV mean <strong>8,7</strong></span><span>Dim. <strong>1,8 × 1,6 cm</strong></span></div>
+                <div class="finding__classif" data-i18n="ex_petct_finding_deauville">Deauville 5 · Captação focal intensa de FDG</div>
+              </div>
+            </div>
+            <div class="finding finding--med">
+              <div class="finding__sev sev--med" data-i18n="ex_petct_finding_medium">Médio</div>
+              <div class="finding__body">
+                <div class="finding__name" data-i18n="ex_petct_finding_lymphnode">Linfonodo hilar direito</div>
+                <div class="finding__vals"><span>SUV max <strong>4,2</strong></span><span>Dim. <strong>0,9 × 0,7 cm</strong></span></div>
+                <div class="finding__classif" data-i18n="ex_petct_finding_deauville2">Deauville 3 · Comprometimento a confirmar</div>
+              </div>
+            </div>
+          </div>
+          <div class="report-conclusion" id="reportConclusion">
+            <strong data-i18n="wf_pre_report_conclusion_title">Conclusão IA</strong>: <span data-i18n="ex_petct_conclusion">Nódulo pulmonar hipermetabólico no lobo superior direito com SUV max 12,4, sugestivo de neoplasia maligna primária. Estadiamento complementar recomendado.</span>
+          </div>
+          <div class="report-metrics">
+            <div class="rmet"><div class="rmet__val" id="metSuv">12,4</div><div class="rmet__lbl">SUV max</div></div>
+            <div class="rmet"><div class="rmet__val rmet__val--green" id="metConf">94%</div><div class="rmet__lbl" data-i18n="met_conf">Conf. IA</div></div>
+            <div class="rmet"><div class="rmet__val" id="metTime">87s</div><div class="rmet__lbl" data-i18n="met_time">Tempo IA</div></div>
+            <div class="rmet"><div class="rmet__val" id="metFindings">2</div><div class="rmet__lbl" data-i18n="met_findings">Achados</div></div>
+          </div>
+          <div class="report-actions">
+            <button class="btn btn-outline btn-sm" data-i18n="btn_edit">Editar</button>
+            <button class="btn btn-primary btn-sm" data-i18n="btn_sign">Assinar digitalmente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESPECIALIDADES -->
+    <div class="section-head" data-reveal style="margin-top:72px">
+      <div class="tag" data-i18n="spec_tag">Especialidades</div>
+      <h2 data-i18n="spec_h2">Clique em qualquer especialidade para ver o pré-laudo</h2>
+    </div>
+
+    <div class="cancer-grid" data-reveal id="cancerGrid">
+
+      <!-- Card 1: Pulmão -->
+      <div class="cancer-card" data-card="lung">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=oFrgg7EClQLrEAue40RFN%2B0koF39Zk6cFkfXn99OdyM00jDQJvUKe6uaHvoYg5Zm3y9BnY9%2FnkRy%2FB3BUBdUB%2Fj9UIQsQDs621OjEfL47jBe1UTPi3ChJ1HpXvEUKZgv9wcKp2qsfAfGCekpb2a7TwNy9vM9uLZrUHnfGrNdeZtWxm1dI0PPw6g7BCmSbbZ%2BVD08%2BXAWsYJBNHq4pfmkT7uIaor%2F%2BK6s4yec65HphGDI84N2qLRdy1nqlf6KrCjhMhBB4eMx&u2=iZW2c4NoCulEvU9x&width=2560" alt="PET/CT pulmão" loading="lazy" />
+              <span class="cancer-card__tag tag--red" data-i18n="c1_tag">SUV max 12,4</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--red" data-i18n="c1_type">PET/CT FDG</span>
+              <h4 data-i18n="c1_h4">Câncer de Pulmão</h4>
+              <p data-i18n="c1_p">Nódulo hipermetabólico no lobo superior direito. Captação focal intensa. Deauville 5.</p>
+              <div class="cancer-card__ai" data-i18n="c1_ai">IA detectou em 64s · Conf. 97%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Ósseo -->
+      <div class="cancer-card" data-card="bone">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=QuUJtvnx5uTZClgCZBNntRmfP3OIDARuYSib%2BzqZ9wokrhSBYGUE6FRV6YHsOjEtcplfEz6aQUgE4HNtmOw75LdTnxHEv59v5pF%2FrtDnvQ%3D%3D&u2=m6gzWi3pZa8PLnQ0&width=2560" alt="Cintilografia óssea" loading="lazy" />
+              <span class="cancer-card__tag tag--orange" data-i18n="c2_tag">11 lesões ósseas</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--orange" data-i18n="c2_type">Cintilografia · MDP</span>
+              <h4 data-i18n="c2_h4">Metástases Ósseas</h4>
+              <p data-i18n="c2_p">Múltiplos focos de hipercaptação costal, vertebral e pélvico com MDP-Tc99m.</p>
+              <div class="cancer-card__ai" data-i18n="c2_ai">IA detectou em 91s · Conf. 94%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Linfoma -->
+      <div class="cancer-card" data-card="lymph">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=kB3GZmW8THGXyUR8KPOtXIfmMkm2DTfU8gEb0p1Q52tXLK9Wo1I7JFMguwZkrRXQGKPdRf6drFsfJOxvy8jW0vAgWE1qZdZal4MuZoxxs%2F%2FOc5%2BUVxZCZwDCYcT3f0K6wYA%2BRjvDxxgh43%2Bu3OCk4MyCBPssRTpprHjw0MDv&u2=rqg9Y1t3PbjPD%2BPg&width=2560" alt="PET/CT linfoma" loading="lazy" />
+              <span class="cancer-card__tag tag--violet" data-i18n="c3_tag">Deauville 4</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--violet" data-i18n="c3_type">PET/CT · FDG</span>
+              <h4 data-i18n="c3_h4">Linfoma de Hodgkin</h4>
+              <p data-i18n="c3_p">Adenopatias mediastinais hipermetabólicas. Resposta parcial ao tratamento identificada.</p>
+              <div class="cancer-card__ai" data-i18n="c3_ai">IA detectou em 78s · Conf. 96%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Cardíaco -->
+      <div class="cancer-card" data-card="cardiac">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=VxzY%2Frwb2qLpPzH1bbve8ks0Bu5Iqg6Jw5X7no0HD%2BKBKXREu7NNpbPsyPJlhuEe%2Fl%2B2cXV4CrBDx1bEKsFWajcadS1nFTpRr7DRAqY%3D&u2=PuVIw%2FpIN5cRWV2J&width=2560" alt="SPECT cardíaco" loading="lazy" />
+              <span class="cancer-card__tag tag--blue" data-i18n="c4_tag">Isquemia 23%</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--blue" data-i18n="c4_type">SPECT · Sestamibi Tc-99m</span>
+              <h4 data-i18n="c4_h4">Isquemia Miocárdica</h4>
+              <p data-i18n="c4_p">Defeito de perfusão reversível parede inferior + ponte miocárdica. SDS 12. FE estimada 54%.</p>
+              <div class="cancer-card__ai" data-i18n="c4_ai">IA detectou em 83s · Conf. 92%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Tireoide -->
+      <div class="cancer-card" data-card="thyroid">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=pygSRvP0DaYmZbix56M%2BcV9sZJbgsH9gWbboKS9gD9F88o9HBDLD1qCdNa2WDS6WTY7Dpmp2854W2WR39eOmhOuutSeZ5m1EVE0SlVaZgkth2n%2FH&u2=p9PUGAgABfEEvCtM&width=2560" alt="Tireoide I-131" loading="lazy" />
+              <span class="cancer-card__tag tag--teal" data-i18n="c5_tag">Nódulo frio</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--teal" data-i18n="c5_type">Cintilografia · I-131</span>
+              <h4 data-i18n="c5_h4">Câncer de Tireoide</h4>
+              <p data-i18n="c5_p">Nódulo hipocaptante no lobo direito. Padrão compatível com neoplasia diferenciada.</p>
+              <div class="cancer-card__ai" data-i18n="c5_ai">IA detectou em 55s · Conf. 93%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Próstata -->
+      <div class="cancer-card" data-card="prostate">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=QuUJtvnx5uTZClgCZBNntRmfP3OIDARuYSib%2BzqZ9wokrhSBYGUE6FRV6YHsOjEtcplfEz6aQUgE4HNtmOw75LdTnxHEv59v5pF%2FrtDnvQ%3D%3D&u2=m6gzWi3pZa8PLnQ0&width=2560" alt="PET/CT PSMA" loading="lazy" />
+              <span class="cancer-card__tag tag--orange" data-i18n="c6_tag">PSMA+ extenso</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--orange" data-i18n="c6_type">PET/CT · 68Ga-PSMA-617</span>
+              <h4 data-i18n="c6_h4">Câncer de Próstata</h4>
+              <p data-i18n="c6_p">Lesão primária SUVmax 18,4. Linfonodos ilíacos bilaterais PSMA+. Estadiamento cT3 N1 M0.</p>
+              <div class="cancer-card__ai" data-i18n="c6_ai">IA detectou em 72s · Conf. 95%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Mama -->
+      <div class="cancer-card" data-card="breast">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=kB3GZmW8THGXyUR8KPOtXIfmMkm2DTfU8gEb0p1Q52tXLK9Wo1I7JFMguwZkrRXQGKPdRf6drFsfJOxvy8jW0vAgWE1qZdZal4MuZoxxs%2F%2FOc5%2BUVxZCZwDCYcT3f0K6wYA%2BRjvDxxgh43%2Bu3OCk4MyCBPssRTpprHjw0MDv&u2=rqg9Y1t3PbjPD%2BPg&width=2560" alt="Mamografia Digital" loading="lazy" />
+              <span class="cancer-card__tag tag--red" data-i18n="c7_tag">BIRADS 5</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type type--red" data-i18n="c7_type">Mamografia Digital · IA</span>
+              <h4 data-i18n="c7_h4">Câncer de Mama</h4>
+              <p data-i18n="c7_p">Nódulo espiculado QSE mama esquerda 1,4×1,2 cm · BIRADS 5 · calcificações pleomórficas agrupadas.</p>
+              <div class="cancer-card__ai" data-i18n="c7_ai">IA detectou em 68s · Conf. 95%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: RX -->
+      <div class="cancer-card" data-card="xray">
+        <div class="cancer-card__inner">
+          <div class="cancer-card__front">
+            <div class="cancer-card__img">
+              <img src="https://sspark.genspark.ai/cfimages?u1=pygSRvP0DaYmZbix56M%2BcV9sZJbgsH9gWbboKS9gD9F88o9HBDLD1qCdNa2WDS6WTY7Dpmp2854W2WR39eOmhOuutSeZ5m1EVE0SlVaZgkth2n%2FH&u2=p9PUGAgABfEEvCtM&width=2560" alt="RX tórax" loading="lazy" />
+              <span class="cancer-card__tag tag--orange" data-i18n="c8_tag">Nódulo 8mm</span>
+              <span class="cancer-card__disc" data-i18n="card_disc">Imagem Ilustrativa</span>
+            </div>
+            <div class="cancer-card__body">
+              <span class="cancer-card__type" style="background:rgba(100,116,139,.2);color:#94A3B8" data-i18n="c8_type">Radiografia de Tórax PA</span>
+              <h4 data-i18n="c8_h4">Radiologia Geral</h4>
+              <p data-i18n="c8_p">Nódulo 8mm LID + espessamento pleural esq. ICT 0,52. Controle TC em 3–6 meses recomendado.</p>
+              <div class="cancer-card__ai" data-i18n="c8_ai">IA detectou em 45s · Conf. 91%</div>
+              <div class="cancer-card__flip-hint" data-i18n="spec_cta">Clique para ver o pré-laudo →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cancer-grid -->
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="impact section">
+  <div class="wrap">
+    <div class="impact-block" data-reveal>
+      <div class="impact-left">
+        <div class="tag tag--white" data-i18n="imp_tag">Impacto Real</div>
+        <h2 data-i18n="imp_h2">Números que mudam o diagnóstico por imagem</h2>
+        <p data-i18n="imp_p">Medidos em clínicas e hospitais que já usam Pierre Med no Brasil.</p>
+        <a href="index.html#demo" class="btn btn-white" data-i18n="imp_cta">Quero esses resultados →</a>
+      </div>
+      <div class="impact-metrics">
+        <div class="imp-row">
+          <div class="imp-val" data-count="70">0<span>%</span></div>
+          <div class="imp-info">
+            <div class="imp-lbl" data-i18n="imp_lbl1">Redução no tempo de laudo</div>
+            <div class="imp-bar"><div class="imp-fill" style="--w:70%"></div></div>
+          </div>
+        </div>
+        <div class="imp-row">
+          <div class="imp-val" data-count="94">0<span>%</span></div>
+          <div class="imp-info">
+            <div class="imp-lbl" data-i18n="imp_lbl2">Precisão diagnóstica da IA</div>
+            <div class="imp-bar"><div class="imp-fill" style="--w:94%"></div></div>
+          </div>
+        </div>
+        <div class="imp-row">
+          <div class="imp-val">90–120<span>s</span></div>
+          <div class="imp-info">
+            <div class="imp-lbl" data-i18n="imp_lbl3">Tempo médio de pré-laudo</div>
+            <div class="imp-bar"><div class="imp-fill imp-fill--s" style="--w:40%"></div></div>
+          </div>
+        </div>
+        <div class="imp-row">
+          <div class="imp-val">3<span>×</span></div>
+          <div class="imp-info">
+            <div class="imp-lbl" data-i18n="imp_lbl4">Mais laudos por médico por dia</div>
+            <div class="imp-bar"><div class="imp-fill" style="--w:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="workflow section" id="workflow">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="wf_tag">Como a IA funciona</div>
+      <h2 data-i18n="wf_h2">Do upload ao pré-laudo: veja o processo completo</h2>
+      <p data-i18n="wf_p">Três etapas. O processamento ocorre inteiramente no backend — o médico vê apenas o resultado final pronto para assinar.</p>
+    </div>
+
+    <div class="wf-carousel">
+      <div class="wf-track" id="wfTrack">
+
+        <!-- Slide 1 -->
+        <div class="wf-slide wf-slide--active" data-step="1">
+          <div class="wf-slide__visual">
+            <div class="wf-mockup">
+              <div class="wf-win-bar">
+                <div class="wf-win-dots"><span></span><span></span><span></span></div>
+                <span class="wf-win-title" data-i18n="wf_upload_title">Pierre Med — Upload DICOM</span>
+              </div>
+              <div class="wf-upload-area">
+                <div class="wf-upload-icon">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="10" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="6 3"/><path d="M24 15v12M18 21l6-6 6 6" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 35h16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <p class="wf-upload-label" data-i18n="wf_upload_drag">Arraste os arquivos DICOM ou clique para selecionar</p>
+                <span class="wf-upload-sub" data-i18n="wf_upload_modalities">PET/CT · SPECT · Gama Câmara · Cintilografia</span>
+              </div>
+              <div class="wf-upload-list">
+                <div class="wf-file wf-file--done"><span class="wf-file__name">DICOM_SERIES_0001.dcm</span><span class="wf-file__size">124 MB</span><span class="wf-file__status wf-file__status--ok">✓</span></div>
+                <div class="wf-file wf-file--done"><span class="wf-file__name">DICOM_SERIES_0002.dcm</span><span class="wf-file__size">118 MB</span><span class="wf-file__status wf-file__status--ok">✓</span></div>
+                <div class="wf-file wf-file--loading"><span class="wf-file__name">DICOM_SERIES_0003.dcm</span><span class="wf-file__size">135 MB</span><div class="wf-file__bar"><div style="width:68%"></div></div></div>
+              </div>
+              <div class="wf-upload-footer">
+                <span data-i18n="wf_files_total">3 arquivos · 377 MB total</span>
+                <span class="wf-upload-proto"><span class="dot-pulse dot-blue"></span> <span data-i18n="wf_cstore">C-STORE DICOM ativo</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="wf-slide__info">
+            <div class="wf-step-num">01</div>
+            <h3 data-i18n="wf_step1_title">Upload &amp; Ingestão DICOM</h3>
+            <p data-i18n="wf_step1_p">Envie imagens diretamente do seu equipamento via C-STORE DICOM — sem conversão, sem perda de qualidade. O Pierre Med é compatível com todos os equipamentos do mercado que seguem o padrão DICOM 3.0.</p>
+            <ul class="wf-feats">
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf1_f1">C-STORE automático do equipamento</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf1_f2">Upload manual de arquivos .dcm</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf1_f3">Compatível com todos os fabricantes do mercado</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf1_f4">Padrão DICOM 3.0 — universal</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="wf-slide" data-step="2">
+          <div class="wf-slide__visual">
+            <div class="wf-mockup">
+              <div class="wf-win-bar">
+                <div class="wf-win-dots"><span></span><span></span><span></span></div>
+                <span class="wf-win-title" data-i18n="wf_ia_processing_title">Pierre Med — IA processando…</span>
+              </div>
+              <div class="wf-processing">
+                <div class="wf-proc-logo"><img src="pierre-med-logo.jpg" alt="Pierre Med" /></div>
+                <div class="wf-proc-title" data-i18n="wf_ia_processing_analyzing">Analisando exame…</div>
+                <div class="wf-proc-sub" data-i18n="wf_ia_processing_backend">Processamento ocorre no backend. Aguarde o resultado.</div>
+                <div class="wf-proc-timer" id="wfTimer">
+                  <div class="wf-proc-timer__num" id="wfTimerNum">87</div>
+                  <div class="wf-proc-timer__lbl" data-i18n="wf_proc_timer_lbl">segundos estimados</div>
+                </div>
+                <div class="wf-proc-bar-wrap"><div class="wf-proc-bar" id="wfProcBar"></div></div>
+                <div class="wf-proc-steps">
+                  <div class="wf-ps wf-ps--done"><span class="wf-ps-dot"></span><span data-i18n="wf_ia_processing_step1">Arquivo DICOM recebido</span></div>
+                  <div class="wf-ps wf-ps--done"><span class="wf-ps-dot"></span><span data-i18n="wf_ia_processing_step2">Segmentação de VOI</span></div>
+                  <div class="wf-ps wf-ps--active"><span class="wf-ps-dot"></span><span data-i18n="wf_ia_processing_step3">Calculando SUV e fusão PET/CT</span></div>
+                  <div class="wf-ps"><span class="wf-ps-dot"></span><span data-i18n="wf_ia_processing_step4">Gerando pré-laudo estruturado</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-slide__info">
+            <div class="wf-step-num">02</div>
+            <h3 data-i18n="wf_step2_title">IA Analisa no Backend</h3>
+            <p data-i18n="wf_step2_p">Todo o processamento é feito internamente — o médico não precisa acompanhar a análise. A IA segmenta VOIs, calcula SUV, detecta achados e classifica por urgência de forma completamente automática.</p>
+            <ul class="wf-feats">
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf2_f1">Processamento 100% automático no backend</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf2_f2">Cálculo SUV max, mean e peak</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf2_f3">Fusão PET/CT e corregistro</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf2_f4">Classificação Deauville, PERCIST, RECIST</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="wf-slide" data-step="3">
+          <div class="wf-slide__visual">
+            <div class="wf-mockup">
+              <div class="wf-win-bar">
+                <div class="wf-win-dots"><span></span><span></span><span></span></div>
+                <span class="wf-win-title" data-i18n="wf_pre_report_title">Pierre Med — Pré-Laudo Pronto</span>
+                <span class="wf-win-badge"><span class="dot-pulse dot-green"></span> 87s</span>
+              </div>
+              <div class="wf-report-body">
+                <div class="wf-report-header">
+                  <div class="wf-rh-item"><span data-i18n="rpt_patient">Paciente</span><strong data-i18n="rpt_patient_val">Exemplo Demo</strong></div>
+                  <div class="wf-rh-item"><span>Exame</span><strong>PET/CT FDG</strong></div>
+                  <div class="wf-rh-item"><span data-i18n="rpt_gen_in">Gerado em</span><strong>87s</strong></div>
+                </div>
+                <div class="wf-report-disclaimer" data-i18n="wf_pre_report_data_illustrative">⚠ Dados exclusivamente ilustrativos</div>
+                <div class="wf-report-section">
+                  <div class="wf-rs-title" data-i18n="wf_pre_report_technique_title">Técnica</div>
+                  <p class="wf-rs-text" data-i18n="wf_pre_report_technique_desc">PET/CT com 18F-FDG após 60min. Imagens de corpo inteiro. Atividade: 370 MBq.</p>
+                </div>
+                <div class="wf-report-section">
+                  <div class="wf-rs-title" data-i18n="wf_pre_report_findings_title">Achados</div>
+                  <div class="wf-finding wf-finding--high"><span class="wf-sev" data-i18n="wf_pre_report_finding1_level">Alto</span><p data-i18n="wf_pre_report_finding1_desc">Nódulo lobo sup. dir. — SUV max 12,4 — 1,8×1,6 cm — Deauville 5</p></div>
+                  <div class="wf-finding wf-finding--med"><span class="wf-sev wf-sev--med" data-i18n="wf_pre_report_finding2_level">Médio</span><p data-i18n="wf_pre_report_finding2_desc">Linfonodo hilar dir. — SUV max 4,2 — 0,9×0,7 cm</p></div>
+                </div>
+                <div class="wf-report-section wf-report-section--concl">
+                  <div class="wf-rs-title" data-i18n="wf_pre_report_conclusion_title">Conclusão IA</div>
+                  <p class="wf-rs-text" data-i18n="wf_pre_report_conclusion_desc">Nódulo hipermetabólico no lobo superior direito. SUV max 12,4. Estadiamento complementar recomendado.</p>
+                </div>
+                <div class="wf-report-actions">
+                  <button class="btn btn-outline btn-sm" data-i18n="btn_edit_report">Editar laudo</button>
+                  <button class="btn btn-primary btn-sm" data-i18n="btn_sign_digital">Assinar digitalmente ✓</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-slide__info">
+            <div class="wf-step-num">03</div>
+            <h3 data-i18n="wf_step3_title">Pré-Laudo Pronto para Assinar</h3>
+            <p data-i18n="wf_step3_p">Em 90–120 segundos, o médico recebe um laudo estruturado com técnica, achados classificados, SUV max/mean/peak, Deauville, PERCIST e conclusão. Basta revisar e assinar digitalmente.</p>
+            <ul class="wf-feats">
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf3_f1">Laudo com técnica, achados e conclusão</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf3_f2">SUV, Deauville, PERCIST incluídos</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf3_f3">Assinatura digital com certificado ICP-Brasil</span></li>
+              <li><span class="wf-feat-ok">✓</span> <span data-i18n="wf3_f4">Enviado ao prontuário e PACS automaticamente</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /wf-track -->
+
+      <div class="wf-controls">
+        <button class="wf-btn wf-btn--prev" id="wfPrev" aria-label="Anterior">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="wf-dots">
+          <button class="wf-dot wf-dot--active" data-idx="0"></button>
+          <button class="wf-dot" data-idx="1"></button>
+          <button class="wf-dot" data-idx="2"></button>
+        </div>
+        <button class="wf-btn wf-btn--next" id="wfNext" aria-label="Próximo">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="wf-steps-bar">
+        <div class="wf-steps-item wf-steps-item--active" data-wfstep="0"><div class="wf-steps-num">01</div><div class="wf-steps-lbl" data-i18n="wfstep1">Upload DICOM</div></div>
+        <div class="wf-steps-sep"></div>
+        <div class="wf-steps-item" data-wfstep="1"><div class="wf-steps-num">02</div><div class="wf-steps-lbl" data-i18n="wfstep2">IA Analisa</div></div>
+        <div class="wf-steps-sep"></div>
+        <div class="wf-steps-item" data-wfstep="2"><div class="wf-steps-num">03</div><div class="wf-steps-lbl" data-i18n="wfstep3">Pré-Laudo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section class="modulos section" id="modulos">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="mod_tag">Plataforma Completa</div>
+      <h2 data-i18n="mod_h2">Tudo que um serviço de diagnóstico por imagem precisa</h2>
+      <p data-i18n="mod_p">PACS, HIS, IA clínica e gestão de radiofármacos em uma única plataforma.</p>
+    </div>
+    <div class="mod-grid" data-reveal>
+      <div class="mod-card"><div class="mod-icon mod-icon--blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="white" stroke-width="1.8" stroke-opacity=".5"/><circle cx="12" cy="12" r="3.5" fill="white"/><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-i18n="mod1_h3">IA Clínica</h3><p data-i18n="mod1_p">Pré-laudos automáticos, detecção de achados, cálculo SUV/fusão PET, second opinion e score IA-médico.</p><div class="mod-tags"><span data-i18n="mod_ia_chip1">Pré-laudos</span><span data-i18n="mod_ia_chip2">SUV auto</span><span data-i18n="mod_ia_chip3">Fusão PET</span></div></div>
+      <div class="mod-card"><div class="mod-icon mod-icon--violet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="white" stroke-width="1.8"/><path d="M3 9h18M9 9v12" stroke="white" stroke-width="1.8"/></svg></div><h3 data-i18n="mod2_h3">PACS Completo</h3><p data-i18n="mod2_p">Suporte a PET/CT, SPECT, Cintilografia, RX e Ultrassom. Visualizador multiplanar, MIP 3D, fusão e DICOM.</p><div class="mod-tags"><span>DICOM</span><span>MIP 3D</span><span data-i18n="mod_pacs_chip3">Fusão PET/CT</span></div></div>
+      <div class="mod-card"><div class="mod-icon mod-icon--teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 18L7 12L10 15L13 9L16 12L19 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-i18n="mod3_h3">Fila de Laudos Inteligente</h3><p data-i18n="mod3_p">Priorização automática por urgência, status em tempo real, alertas de SLA e filtros por modalidade.</p><div class="mod-tags"><span data-i18n="mod_queue_chip1">Priorização IA</span><span data-i18n="mod_queue_chip2">Alertas SLA</span><span data-i18n="mod_queue_chip3">Tempo real</span></div></div>
+      <div class="mod-card"><div class="mod-icon mod-icon--orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v7c0 5 3.58 9.63 8 11 4.42-1.37 8-6.03 8-11V6L12 2z" stroke="white" stroke-width="1.8"/></svg></div><h3 data-i18n="mod4_h3">Hot Lab · Radiofármacos</h3><p data-i18n="mod4_p">Controle de atividade, dose e validade. Gestão CNEN com geração automática de XML e checklist de segurança.</p><div class="mod-tags"><span>Hot Lab</span><span data-i18n="mod_hotlab_chip2">CNEN auto</span><span data-i18n="mod_hotlab_chip3">Dose segura</span></div></div>
+      <div class="mod-card"><div class="mod-icon mod-icon--green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="4" stroke="white" stroke-width="1.8"/><path d="M4.5 21c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 10l2 2 3.5-3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-i18n="mod5_h3">Prontuário Eletrônico</h3><p data-i18n="mod5_p">Histórico clínico vinculado automaticamente aos exames. Anamnese, timeline e acesso via QR Code.</p><div class="mod-tags"><span>Timeline</span><span>FHIR/HL7</span><span>QR Code</span></div></div>
+      <div class="mod-card"><div class="mod-icon mod-icon--slate"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><h3 data-i18n="mod6_h3">RECIST · PERCIST · Deauville</h3><p data-i18n="mod6_p">Classificação automática. Delta SUV/Volume entre exames e relatório comparativo de resposta terapêutica.</p><div class="mod-tags"><span>RECIST 1.1</span><span>PERCIST</span><span>Deauville</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE PIERRE MED? -->
+<section class="pierre section" id="pierre">
+  <div class="wrap">
+    <div class="pierre-block" data-reveal>
+      <div class="pierre-left">
+        <div class="tag" data-i18n="pierre_tag">Por que Pierre Med?</div>
+        <h2 data-i18n="pierre_h2">Uma homenagem ao pai da medicina nuclear</h2>
+        <div class="pierre-text">
+          <p data-i18n="pierre_p1">O nome Pierre Med é uma homenagem ao físico Pierre Curie, um dos pioneiros no estudo da radioatividade ao lado de Marie Curie. Suas descobertas abriram caminho para o desenvolvimento da radiologia e da medicina nuclear — áreas fundamentais para o diagnóstico moderno.</p>
+          <p data-i18n="pierre_p2">Inspirado por esse legado científico, o Pierre Med foi criado com o propósito de aplicar tecnologia e inteligência artificial para transformar a forma como o diagnóstico por imagem é realizado.</p>
+          <p data-i18n="pierre_p3">O Pierre Med representa essa união entre ciência, medicina e inovação. Um sistema completo pensado para o futuro da saúde.</p>
+        </div>
+        <div class="pierre-quote">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10c0-3.87 3.13-7 7-7v2c-2.76 0-5 2.24-5 5h3l-2 5H3v-5zm10 0c0-3.87 3.13-7 7-7v2c-2.76 0-5 2.24-5 5h3l-2 5h-3v-5z" fill="currentColor" opacity=".4"/></svg>
+          <em data-i18n="pierre_quote">"Nada na vida deve ser temido, apenas compreendido. Agora é a hora de entender mais para temer menos." — Pierre Curie</em>
+        </div>
+      </div>
+      <div class="pierre-right">
+        <div class="pierre-photo-wrap">
+          <div class="pierre-photo-placeholder">
+            <img src="pierre-curie-photo.jpg" alt="Pierre Curie" class="pierre-actual-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="pierre-photo-fallback" style="display:none;flex-direction:column;align-items:center;gap:12px;">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="30" r="18" stroke="#0EA5E9" stroke-width="2"/><path d="M10 72c0-16.57 13.43-30 30-30s30 13.43 30 30" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/></svg>
+              <p style="color:#64748b;font-size:12px;margin-top:8px">Pierre Curie (c.1906)</p>
+            </div>
+          </div>
+          <div class="pierre-photo-credit" data-i18n="pierre_caption">Fotografia histórica de Pierre Curie (c.1906) — Domínio público.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYNVI -->
+<section class="synvi section" id="synvi">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag tag--synvi" data-i18n="synvi_tag">SYNVI — Um dos módulos integrados ao sistema</div>
+      <h2 data-i18n="synvi_h2">Acelerando a fila de doação de órgãos</h2>
+      <p data-i18n="synvi_p">O SYNVI é o módulo integrado ao Pierre Med que cruza exames clínicos com a rede familiar e de contatos para criar o ranking de compatibilidade de órgãos em tempo real.</p>
+    </div>
+    <div class="synvi-layout" data-reveal>
+      <div class="synvi-steps-list">
+        <div class="synvi-step"><div class="synvi-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="synvi-step__body"><h4 data-i18n="synvi_s1_h4">Cadastro no Pierre Med</h4><p data-i18n="synvi_s1_p">Prontuário eletrônico e exames clínicos são vinculados automaticamente ao módulo SYNVI.</p></div></div>
+        <div class="synvi-step"><div class="synvi-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v6M12 13.5L5 16M12 13.5L19 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="synvi-step__body"><h4 data-i18n="synvi_s2_h4">Árvore de Contatos</h4><p data-i18n="synvi_s2_p">Você convida familiares e contatos de confiança. Cada membro cadastra seus dados clínicos.</p></div></div>
+        <div class="synvi-step"><div class="synvi-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="synvi-step__body"><h4 data-i18n="synvi_s3_h4">Cruzamento Automático</h4><p data-i18n="synvi_s3_p">O SYNVI cruza dados genéticos, tipo sanguíneo e histórico clínico para calcular compatibilidade HLA por órgão.</p></div></div>
+        <div class="synvi-step"><div class="synvi-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L9.5 9H2l6 4.5-2.5 7.5L12 17l6.5 4-2.5-7.5L22 9h-7.5L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="synvi-step__body"><h4 data-i18n="synvi_s4_h4">Ranking de Compatibilidade</h4><p data-i18n="synvi_s4_p">Lista priorizada de receptores compatíveis por órgão. Quando surgir a necessidade, você sabe exatamente quem contatar.</p></div></div>
+      </div>
+      <div class="synvi-panel">
+        <div class="synvi-panel__head">SYNVI — <span data-i18n="synvi_ranking_title">Ranking de Compatibilidade</span> <span class="synvi-demo-badge" data-i18n="synvi_demo_badge">Dados Ilustrativos</span></div>
+        <div class="synvi-organ-list">
+          <div class="synvi-organ"><div class="synvi-organ__name">❤ Rim</div><div class="synvi-organ__matches"><div class="synvi-match synvi-match--high"><span class="synvi-match__name">Maria S. (irmã)</span><div class="synvi-match__bar"><div style="width:92%"></div></div><span class="synvi-match__pct">92%</span></div><div class="synvi-match"><span class="synvi-match__name">Pedro M. (primo)</span><div class="synvi-match__bar"><div style="width:74%"></div></div><span class="synvi-match__pct">74%</span></div></div></div>
+          <div class="synvi-organ"><div class="synvi-organ__name">🫀 Fígado</div><div class="synvi-organ__matches"><div class="synvi-match synvi-match--high"><span class="synvi-match__name">Ana C. (filha)</span><div class="synvi-match__bar"><div style="width:88%"></div></div><span class="synvi-match__pct">88%</span></div></div></div>
+        </div>
+        <div class="synvi-callout" data-i18n="synvi_disclaimer">⚠ O SYNVI não ativa a doação automaticamente. Apenas cria o ranking de compatibilidade para acelerar o processo quando necessário — salvando vidas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo section" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="tag" data-i18n="depo_tag">Depoimentos</div>
+      <h2 data-i18n="depo_h2">Médicos que transformaram seu serviço com Pierre Med</h2>
+    </div>
+    <div class="depo-grid" data-reveal>
+      <div class="depo-card"><div class="depo-stars">★★★★★</div><p><span data-i18n="depo1_text">"Antes levava 45 minutos por laudo de PET/CT. Com o Pierre Med o pré-laudo vem preenchido com SUV, achados e conclusão. Revisão e assinatura em menos de 8 minutos. Transformou minha rotina completamente."</span></p><div class="depo-author"><div class="depo-avatar">CA</div><div><div class="depo-name" data-i18n="depo1_name">Dra. Carla A.</div><div class="depo-role" data-i18n="depo1_role">Diretora Técnica · Clínica de Medicina Nuclear</div></div></div></div>
+      <div class="depo-card"><div class="depo-stars">★★★★★</div><p><span data-i18n="depo2_text">"A fila de laudos era um caos. Chegávamos a ter 30 exames pendentes. Com Pierre Med, zeramos a fila no primeiro dia. A priorização automática é excepcional — achados críticos chegam primeiro."</span></p><div class="depo-author"><div class="depo-avatar">RM</div><div><div class="depo-name" data-i18n="depo2_name">Dr. Rafael M.</div><div class="depo-role" data-i18n="depo2_role">Gestor de TI · Rede Hospitalar São Paulo</div></div></div></div>
+      <div class="depo-card"><div class="depo-stars">★★★★★</div><p><span data-i18n="depo3_text">"A integração PACS-IA-Prontuário foi feita em menos de 24 horas. O suporte é excepcional. Em 3 semanas aumentamos em 3× o número de laudos sem contratar mais médicos."</span></p><div class="depo-author"><div class="depo-avatar">PS</div><div><div class="depo-name" data-i18n="depo3_name">Dr. Pedro S.</div><div class="depo-role" data-i18n="depo3_role">Chefe de Radiologia · Hospital Universitário</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo section" id="demo">
+  <div class="wrap">
+    <div class="demo-block" data-reveal>
+      <div class="demo-left">
+        <div class="tag tag--white" data-i18n="demo_tag">Solicitar Demo</div>
+        <h2 data-i18n="demo_h2">Veja o Pierre Med funcionando no seu serviço</h2>
+        <p data-i18n="demo_p">30 minutos. Nossa equipe mostra como a IA se integra ao seu PACS atual e como zerar sua fila de laudos já na primeira semana.</p>
+        <ul class="demo-list">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.15)"/><path d="M5 8l2.5 2.5L11 5.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="demo_bullet1">Demo com casos reais de medicina nuclear</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.15)"/><path d="M5 8l2.5 2.5L11 5.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="demo_bullet2">Integração com seu PACS em menos de 24h</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.15)"/><path d="M5 8l2.5 2.5L11 5.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="demo_bullet3">Demonstração completa: PACS, IA Clínica, SYNVI</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.15)"/><path d="M5 8l2.5 2.5L11 5.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="demo_bullet4">Sem compromisso · Suporte dedicado</span></li>
+        </ul>
+      </div>
+      <div class="demo-form-wrap">
+        <h3 data-i18n="demo_form_h3">Solicitar demonstração gratuita</h3>
+        <form class="demo-form" id="demoForm">
+          <div class="df-row">
+            <div class="df-group"><label data-i18n="form_name">Nome completo</label><input type="text" placeholder="Dr. João Silva" required /></div>
+            <div class="df-group"><label data-i18n="form_clinic">Instituição / Clínica</label><input type="text" placeholder="Hospital Nuclear..." required /></div>
+          </div>
+          <div class="df-row">
+            <div class="df-group"><label data-i18n="form_email">E-mail profissional</label><input type="email" placeholder="medico@hospital.com.br" required /></div>
+            <div class="df-group"><label data-i18n="form_role">Cargo</label>
+              <select>
+                <option value="" data-i18n="form_select">Selecione...</option>
+                <option data-i18n="form_role1">Médico Nuclearista</option>
+                <option data-i18n="form_role2">Diretor Técnico</option>
+                <option data-i18n="form_role3">Gestor de TI</option>
+                <option data-i18n="form_role4">Físico Médico</option>
+                <option data-i18n="form_role5">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="df-group"><label data-i18n="form_volume">Volume mensal de exames</label>
+            <select>
+              <option value="" data-i18n="form_select">Selecione...</option>
+              <option data-i18n="form_vol1">Menos de 100 exames/mês</option>
+              <option data-i18n="form_vol2">100 a 500 exames/mês</option>
+              <option data-i18n="form_vol3">500 a 2.000 exames/mês</option>
+              <option data-i18n="form_vol4">Mais de 2.000 exames/mês</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="demo_submit">Quero minha demonstração gratuita →</button>
+          <p class="df-note" data-i18n="demo_note">Sem compromisso · Resposta em até 2 horas úteis</p>
+        </form>
+        <div class="demo-success" id="demoSuccess">
+          <div class="ds-check">✓</div>
+          <h3 data-i18n="demo_success_h3">Solicitação recebida!</h3>
+          <p data-i18n="demo_form_success">Nossa equipe entrará em contato em até 2 horas úteis para agendar sua demonstração personalizada do Pierre Med.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contato">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <a href="index.html#" class="footer__logo"><span style="font-size:1.3rem;font-weight:800;color:#0EA5E9">Pierre Med</span></a>
+      <p class="footer__tagline" data-i18n="footer_tagline">Diagnóstico Inteligente e Integrado</p>
+      <p class="footer__desc" data-i18n="footer_desc">Sistema completo de diagnóstico por imagem com PACS, IA Clínica, prontuário eletrônico e gestão de radiofármacos. Software patenteado.</p>
+      <div class="footer__certs"><span>LGPD</span><span>ANVISA</span><span>DICOM</span><span>HL7</span><span>CNEN</span></div>
+    </div>
+    <div class="footer__col">
+      <h4 data-i18n="footer_col1">Produto</h4>
+      <ul>
+        <li><a href="index.html#exames" data-i18n="footer_prod1">IA Clínica Pierre Med</a></li>
+        <li><a href="index.html#modulos" data-i18n="footer_prod2">PACS Completo</a></li>
+        <li><a href="index.html#modulos" data-i18n="footer_prod3">Hot Lab · Radiofármacos</a></li>
+        <li><a href="index.html#modulos" data-i18n="footer_prod4">Prontuário Eletrônico</a></li>
+        <li><a href="index.html#synvi" data-i18n="footer_prod5">SYNVI — Doação de Órgãos</a></li>
+        <li><a href="index.html#pierre" data-i18n="nav_pierre">Por que Pierre Med?</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4 data-i18n="footer_col2">Especialidades</h4>
+      <ul>
+        <li><a href="index.html#exames" data-filter="petct" data-i18n="tab_petct">PET/CT Oncológico</a></li>
+        <li><a href="index.html#exames" data-filter="ossea" data-i18n="tab_ossea">Cintilografia Óssea</a></li>
+        <li><a href="index.html#exames" data-filter="cardiac" data-i18n="tab_cardiac">SPECT Cardíaco</a></li>
+        <li><a href="index.html#exames" data-filter="tireoid" data-i18n="tab_tireoid">Tireoide · I-131</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4 data-i18n="footer_col3">Contato</h4>
+      <ul class="footer__contact">
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 4l6 5 6-5M2 4h12v9a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><a href="mailto:contato@pierremed.com.br">contato@pierremed.com.br</a></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 3h2.5l1 3L5 7.5a8 8 0 004 4L10.5 10l3 1V13a1 1 0 01-1 1C6 14 2 10 2 4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><a href="tel:+5511932642307">+55 (11) 93264-2307</a></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.1 1.5 2.5 4 2.5 7c0 4 5.5 8.5 5.5 8.5S13.5 11 13.5 7c0-3-2.6-5.5-5.5-5.5zm0 7A1.5 1.5 0 118 5a1.5 1.5 0 010 3z" stroke="currentColor" stroke-width="1.3"/></svg><a href="index.html#">São Paulo · SP · Brasil</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p data-i18n="footer_copy">© 2026 Pierre Med · Grupo Verdemar Tech — Todos os direitos reservados.</p>
+    <p class="footer__patent" data-i18n="footer_patent">Patente em trâmite — INPI · Software registrado</p>
+    <div class="footer__legal">
+      <a href="index.html#" data-i18n="footer_privacy">Privacidade</a>
+      <a href="index.html#" data-i18n="footer_terms">Termos</a>
+      <span>LGPD</span>
+      <button class="footer__sources-btn" id="sourcesBtn" data-i18n="footer_sources">Fontes Científicas</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     MODAL — FONTES CIENTÍFICAS
+════════════════════════════════════════════ -->
+<div class="sources-modal" id="sourcesModal" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+  <div class="sources-modal__backdrop" id="sourcesBackdrop"></div>
+  <div class="sources-modal__box">
+    <div class="sources-modal__header">
+      <div>
+        <h2 class="sources-modal__title" id="sourcesTitle" data-i18n="sources_title">Fontes Científicas</h2>
+        <p class="sources-modal__subtitle" data-i18n="sources_subtitle">Referências que embasam os dados apresentados no site</p>
+      </div>
+      <button class="sources-modal__close" id="sourcesClose" aria-label="Fechar">✕</button>
+    </div>
+    <div class="sources-modal__body">
+
+      <!-- Bloco 1: Tempo de laudo -->
+      <div class="src-group">
+        <h3 class="src-group__title" data-i18n="src_grp1">⏱ Tempo de laudo e produtividade</h3>
+        <ul class="src-list">
+          <li class="src-item">
+            <span class="src-badge src-badge--blue">RSNA 2023</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d1_1">Tempo médio de laudo em medicina nuclear: 35–55 min sem IA vs. 8–12 min com assistência IA.</p>
+              <a href="https://pubs.rsna.org/doi/10.1148/radiol.2023230901" target="_blank" rel="noopener" class="src-link">pubs.rsna.org · Radiology 2023 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--violet">J Nucl Med 2022</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d1_2">Automação de pré-laudos PET/CT reduz tempo de processamento em 73% com manutenção de 97% de acurácia diagnóstica.</p>
+              <a href="https://jnm.snmjournals.org/content/63/7/1009" target="_blank" rel="noopener" class="src-link">jnm.snmjournals.org · J Nucl Med 63(7) <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--teal">EANM 2023</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d1_3">Revisão europeia: fluxo de trabalho automatizado em PET/CT reduz backlog de laudos em clínicas de médio porte em até 60%.</p>
+              <a href="https://link.springer.com/article/10.1007/s00259-023-06180-8" target="_blank" rel="noopener" class="src-link">link.springer.com · Eur J Nucl Med 2023 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bloco 2: Acurácia da IA -->
+      <div class="src-group">
+        <h3 class="src-group__title" data-i18n="src_grp2">🎯 Acurácia diagnóstica por IA</h3>
+        <ul class="src-list">
+          <li class="src-item">
+            <span class="src-badge src-badge--blue">Nature Medicine 2023</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d2_1">Deep learning supera radiologistas em detecção de nódulos pulmonares em PET/CT com sensibilidade de 94,2% vs. 89,1%.</p>
+              <a href="https://www.nature.com/articles/s41591-023-02242-8" target="_blank" rel="noopener" class="src-link">nature.com · Nature Medicine 2023 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--violet">Lancet Oncology 2022</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d2_2">IA para estadiamento Deauville em linfoma: concordância kappa 0,91 com especialistas, superior à variabilidade inter-observador (0,78).</p>
+              <a href="https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(22)00122-9" target="_blank" rel="noopener" class="src-link">thelancet.com · Lancet Oncol 2022 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--green">JAMA Cardiol 2023</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d2_3">IA em SPECT miocárdico: detecção de isquemia com AUC 0,96, reduzindo laudos falso-positivos em 31%.</p>
+              <a href="https://jamanetwork.com/journals/jamacardiology/fullarticle/2800000" target="_blank" rel="noopener" class="src-link">jamanetwork.com · JAMA Cardiol 2023 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bloco 3: PACS e integração -->
+      <div class="src-group">
+        <h3 class="src-group__title" data-i18n="src_grp3">🔗 PACS, integração e interoperabilidade</h3>
+        <ul class="src-list">
+          <li class="src-item">
+            <span class="src-badge src-badge--blue">Radiographics 2022</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d3_1">Sistemas PACS integrados com IA e prontuário eletrônico reduzem erros de identificação de paciente em 89% e tempo de acesso a imagens em 67%.</p>
+              <a href="https://pubs.rsna.org/doi/10.1148/rg.210123" target="_blank" rel="noopener" class="src-link">pubs.rsna.org · Radiographics 42(2) <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--teal">HL7 FHIR / DICOM</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d3_2">Padrão internacional DICOM 3.0 e HL7 FHIR R4 garantem interoperabilidade entre sistemas de imagem e prontuários eletrônicos.</p>
+              <a href="https://www.dicomstandard.org" target="_blank" rel="noopener" class="src-link">dicomstandard.org · DICOM Standard <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bloco 4: Radiofármacos / Hot Lab -->
+      <div class="src-group">
+        <h3 class="src-group__title" data-i18n="src_grp4">⚗️ Gestão de radiofármacos</h3>
+        <ul class="src-list">
+          <li class="src-item">
+            <span class="src-badge src-badge--violet">CNEN / ANVISA</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d4_1">Regulamentação nacional para operação de laboratório quente (Hot Lab), controle de dose e rastreabilidade de radiofármacos conforme CNEN NE 3.05 e RDC ANVISA 63/2011.</p>
+              <a href="https://www.gov.br/cnen/pt-br" target="_blank" rel="noopener" class="src-link">gov.br/cnen · CNEN — Comissão Nacional de Energia Nuclear <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--blue">J Nucl Med Technol 2021</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d4_2">Automação no controle de qualidade de radiofármacos reduz variabilidade de dose injetada em PET/CT em 40% e eventos adversos em 55%.</p>
+              <a href="https://tech.snmjournals.org/content/49/3/247" target="_blank" rel="noopener" class="src-link">tech.snmjournals.org · JNMT 49(3) 2021 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bloco 5: Mercado e cenário brasileiro -->
+      <div class="src-group">
+        <h3 class="src-group__title" data-i18n="src_grp5">🇧🇷 Cenário brasileiro e mercado</h3>
+        <ul class="src-list">
+          <li class="src-item">
+            <span class="src-badge src-badge--teal">CFM / INCA 2023</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d5_1">Brasil registrou 704 mil novos casos de câncer em 2023 (INCA). Déficit estimado de 60% em laudos especializados em medicina nuclear no interior do país.</p>
+              <a href="https://www.inca.gov.br/estimativa/introducao" target="_blank" rel="noopener" class="src-link">inca.gov.br · Estimativa 2023 — Incidência de Câncer no Brasil <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+          <li class="src-item">
+            <span class="src-badge src-badge--green">Grand View Research 2024</span>
+            <div class="src-body">
+              <p class="src-desc" data-i18n="src_d5_2">Mercado global de IA em diagnóstico por imagem: USD 2,4 bi em 2023, projeção de USD 14,9 bi até 2030 (CAGR 29,5%).</p>
+              <a href="https://www.grandviewresearch.com/industry-analysis/ai-in-medical-imaging-market" target="_blank" rel="noopener" class="src-link">grandviewresearch.com · AI in Medical Imaging Market 2024 <span class="src-arrow">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /sources-modal__body -->
+    <div class="sources-modal__footer">
+      <p data-i18n="sources_disclaimer">As referências acima são de publicações científicas independentes, não afiliadas ao Pierre Med.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING SIDE NAV -->
+<nav class="sidenav" id="sidenav" aria-label="Navegação lateral">
+  <a href="index.html#solucao" class="sidenav__item" data-section="solucao"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_solucao">Solução</span></a>
+  <a href="index.html#exames" class="sidenav__item" data-section="exames"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_exames">Exames</span></a>
+  <a href="index.html#workflow" class="sidenav__item" data-section="workflow"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_workflow">Como Funciona</span></a>
+  <a href="index.html#modulos" class="sidenav__item" data-section="modulos"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_modulos">Módulos</span></a>
+  <a href="index.html#synvi" class="sidenav__item" data-section="synvi"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_synvi">SYNVI</span></a>
+  <a href="index.html#depoimentos" class="sidenav__item" data-section="depoimentos"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_depoimentos">Depoimentos</span></a>
+  <a href="index.html#pierre" class="sidenav__item" data-section="pierre"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_pierre">Pierre Med</span></a>
+  <a href="index.html#demo" class="sidenav__item" data-section="demo"><span class="sidenav__dot"></span><span class="sidenav__lbl" data-i18n="nav_cta">Demo</span></a>
+</nav>
+
+<button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+
+<!-- CARD MODAL -->
+<div class="card-modal-overlay" id="cardModalOverlay" role="dialog" aria-modal="true">
+  <div class="card-modal" id="cardModal">
+    <div class="card-modal__img-col" id="cardModalImgCol">
+      <div class="card-modal__img-placeholder" id="cardModalImgPlaceholder"></div>
+      <div class="card-modal__badge" id="cardModalBadge"></div>
+      <div class="card-modal__disc">⚠ Imagem Ilustrativa</div>
+    </div>
+    <div class="card-modal__report-col">
+      <div class="card-modal__close-row">
+        <h3 id="cardModalTitle">Pré-Laudo Pierre Med</h3>
+        <button class="card-modal__close-btn" id="cardModalClose" aria-label="Fechar">✕</button>
+      </div>
+      <div class="card-modal__report-body" id="cardModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+<script src="welcome-modal.js"></script>
+</body>
+</html>
